@@ -22,16 +22,45 @@ interface AegisSecurityViewProps {
   onIncrementBlockedThreat: () => void;
 }
 
+const BASELINE_MODEM_SHA256 =
+  '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08';
+
+function formatClockTime(offsetSeconds = 0): string {
+  return new Date(Date.now() - offsetSeconds * 1000).toLocaleTimeString().split(' ')[0];
+}
+
+function generateRandomSha256Hex(): string {
+  const bytes = new Uint8Array(32);
+  if (typeof globalThis.crypto !== 'undefined' && globalThis.crypto.getRandomValues) {
+    globalThis.crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < bytes.length; i++) {
+      bytes[i] = Math.floor(Math.random() * 256);
+    }
+  }
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 export const AegisSecurityView: React.FC<AegisSecurityViewProps> = ({
   pqcKeysCount,
   onIncrementPqcKey,
   blockedThreatsCount,
   onIncrementBlockedThreat
 }) => {
-  const [logs, setLogs] = useState<SocLogEvent[]>([
+  const [initialClock] = useState(() => ({
+    boot: formatClockTime(45),
+    honeypotInit: formatClockTime(30),
+    fimInit: formatClockTime(0),
+    hp1: formatClockTime(38),
+    hp2: formatClockTime(14),
+    anom1: formatClockTime(28),
+    anom2: formatClockTime(9),
+  }));
+
+  const [logs, setLogs] = useState<SocLogEvent[]>(() => [
     {
       id: '1',
-      timestamp: new Date().toLocaleTimeString().split(' ')[0],
+      timestamp: initialClock.boot,
       type: 'INFO',
       message: 'AEGIS Ultimate Autonomous Defense Engine initialized on Live Server.',
       source: 'Orchestrator',
@@ -39,7 +68,7 @@ export const AegisSecurityView: React.FC<AegisSecurityViewProps> = ({
     },
     {
       id: '2',
-      timestamp: new Date().toLocaleTimeString().split(' ')[0],
+      timestamp: initialClock.honeypotInit,
       type: 'INFO',
       message: 'Active Defense Honeypot listening on fake SSH port 2222.',
       source: 'DeceptionModule',
@@ -47,7 +76,7 @@ export const AegisSecurityView: React.FC<AegisSecurityViewProps> = ({
     },
     {
       id: '3',
-      timestamp: new Date().toLocaleTimeString().split(' ')[0],
+      timestamp: initialClock.fimInit,
       type: 'INFO',
       message: 'File Integrity Monitor baseline established for /etc/modem.conf.',
       source: 'FIM-Subsystem',
@@ -55,25 +84,25 @@ export const AegisSecurityView: React.FC<AegisSecurityViewProps> = ({
     }
   ]);
 
-  const [honeypotHits, setHoneypotHits] = useState<HoneypotHit[]>([
-    { id: 'hp-1', time: '13:51:20', ip: '198.51.100.42', port: 2222, service: 'Fake-OpenSSH', action: 'BLOCKED' },
-    { id: 'hp-2', time: '13:52:14', ip: '203.0.113.88', port: 2222, service: 'Fake-OpenSSH', action: 'BLOCKED' }
+  const [honeypotHits, setHoneypotHits] = useState<HoneypotHit[]>(() => [
+    { id: 'hp-1', time: initialClock.hp1, ip: '198.51.100.42', port: 2222, service: 'Fake-OpenSSH', action: 'BLOCKED' },
+    { id: 'hp-2', time: initialClock.hp2, ip: '203.0.113.88', port: 2222, service: 'Fake-OpenSSH', action: 'BLOCKED' }
   ]);
 
-  const [fimEvents, setFimEvents] = useState<FimRecord[]>([
+  const [fimEvents, setFimEvents] = useState<FimRecord[]>(() => [
     {
       id: 'fim-1',
-      time: '13:50:12',
-      file: 'aegis_secure_vault/critical_config.txt',
+      time: initialClock.fimInit,
+      file: '/etc/modem.conf',
       action: 'BASELINE_LOCKED',
-      oldHash: 'a94a8fe5ccb19ba61c4c0873d391e987982fbbd3',
-      newHash: 'a94a8fe5ccb19ba61c4c0873d391e987982fbbd3'
+      oldHash: BASELINE_MODEM_SHA256,
+      newHash: BASELINE_MODEM_SHA256
     }
   ]);
 
-  const [anomalies, setAnomalies] = useState<AnomalyRecord[]>([
-    { id: 'anom-1', time: '13:51:40', packetSize: 4950, durationMs: 980, anomalyScore: -0.84, status: 'FLAGGED' },
-    { id: 'anom-2', time: '13:52:45', packetSize: 5200, durationMs: 1100, anomalyScore: -0.91, status: 'ISOLATED' }
+  const [anomalies, setAnomalies] = useState<AnomalyRecord[]>(() => [
+    { id: 'anom-1', time: initialClock.anom1, packetSize: 4950, durationMs: 980, anomalyScore: -0.84, status: 'FLAGGED' },
+    { id: 'anom-2', time: initialClock.anom2, packetSize: 5200, durationMs: 1100, anomalyScore: -0.91, status: 'ISOLATED' }
   ]);
 
   const [counterMeasureLevel, setCounterMeasureLevel] = useState<'LOW' | 'MEDIUM' | 'HIGH' | 'EXTREME'>('HIGH');
@@ -116,22 +145,22 @@ export const AegisSecurityView: React.FC<AegisSecurityViewProps> = ({
   // Trigger File Tampering & Self-Healing
   const handleSimulateTamperAndHeal = () => {
     setIsSimulatingTamper(true);
-    const now = new Date().toLocaleTimeString().split(' ')[0];
-    const fakeTamperedHash = Math.random().toString(36).substring(2, 18);
+    const now = formatClockTime(0);
+    const fakeTamperedHash = generateRandomSha256Hex();
     
-    addLog('ALERT', 'CRITICAL INTEGRITY BREACH: critical_config.txt SHA-256 hash mismatch detected!', 'FIM-Watcher', 'critical');
+    addLog('ALERT', 'CRITICAL INTEGRITY BREACH: /etc/modem.conf SHA-256 hash mismatch detected!', 'FIM-Watcher', 'critical');
 
     setTimeout(() => {
       const fimRecord: FimRecord = {
         id: Math.random().toString(),
         time: now,
-        file: 'aegis_secure_vault/critical_config.txt',
+        file: '/etc/modem.conf',
         action: 'RESTORED',
         oldHash: fakeTamperedHash,
-        newHash: 'a94a8fe5ccb19ba61c4c0873d391e987982fbbd3'
+        newHash: BASELINE_MODEM_SHA256
       };
       setFimEvents(prev => [fimRecord, ...prev.slice(0, 5)]);
-      addLog('RESTORE', 'Self-Healing Activated: Restored critical_config.txt from secure cryptographic backup vault.', 'SelfHealingEngine', 'medium');
+      addLog('RESTORE', 'Self-Healing Activated: Restored /etc/modem.conf from secure cryptographic backup vault.', 'SelfHealingEngine', 'medium');
       setIsSimulatingTamper(false);
     }, 1200);
   };
@@ -460,19 +489,23 @@ export const AegisSecurityView: React.FC<AegisSecurityViewProps> = ({
                 <RefreshCw className="h-3.5 w-3.5" />
                 Self-Healing FIM Records
               </h4>
-              <span className="text-[10px] font-mono text-slate-500">{fimEvents.length} events</span>
+              <span className="text-[10px] font-mono text-slate-500">
+                {fimEvents.length} {fimEvents.length === 1 ? 'event' : 'events'}
+              </span>
             </div>
 
             <div className="space-y-2 max-h-[140px] overflow-y-auto">
               {fimEvents.map(fim => (
                 <div key={fim.id} className="p-2 rounded-lg bg-slate-950 border border-slate-800/80 text-xs font-mono">
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-300 truncate max-w-[180px]">{fim.file.split('/').pop()}</span>
+                    <span className="text-slate-300 truncate max-w-[180px]" title={fim.file}>{fim.file}</span>
                     <span className="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold">
                       {fim.action}
                     </span>
                   </div>
-                  <div className="text-[10px] text-slate-500 mt-1 truncate">Hash: {fim.newHash}</div>
+                  <div className="text-[10px] text-slate-500 mt-1 truncate" title={fim.newHash}>
+                    {fim.time} &bull; SHA-256: {fim.newHash}
+                  </div>
                 </div>
               ))}
             </div>

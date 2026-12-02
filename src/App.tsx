@@ -92,8 +92,8 @@ export default function App() {
       {/* Sub-Navigation for Defense and Quantum Tracks */}
       {activeTrack === 'defense' && (
         <div className="border-b border-slate-800 bg-slate-950/60 py-2.5">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-            <div className="flex items-center space-x-2 text-xs">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="text-slate-500 font-mono">Defense Subsystem:</span>
               <button
                 onClick={() => setActiveDefenseSub('vsat')}
@@ -120,7 +120,7 @@ export default function App() {
               </button>
             </div>
 
-            <span className="text-[11px] font-mono text-slate-500 hidden sm:inline">
+            <span className="ml-auto text-[11px] font-mono text-slate-500 hidden sm:inline">
               FIPS 140-3 &bull; NIST 800-53 Rev 5 &bull; NSA 2026 Hardening
             </span>
           </div>
@@ -129,8 +129,8 @@ export default function App() {
 
       {activeTrack === 'quantum' && (
         <div className="border-b border-slate-800 bg-slate-950/60 py-2.5">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-            <div className="flex items-center space-x-2 text-xs">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="text-slate-500 font-mono">Simulator Architecture:</span>
               <button
                 onClick={() => setActiveQuantumSub('nebula')}
@@ -169,7 +169,7 @@ export default function App() {
               </button>
             </div>
 
-            <span className="text-[11px] font-mono text-slate-500 hidden sm:inline">
+            <span className="ml-auto text-[11px] font-mono text-slate-500 hidden sm:inline">
               GBS Spoofing &bull; SVD Truncation &bull; Von Neumann Entropy
             </span>
           </div>
@@ -224,7 +224,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2">
             <span className="h-2 w-2 rounded-full bg-emerald-500 inline-block" />
-            <span className="text-slate-300 font-medium">Apex Quantum &amp; Cyber Defense Monolith Suite</span>
+            <span className="text-slate-300 font-medium">Apex Quantum &amp; Cyber Defense Suite</span>
             <span>&bull; v2.0 (2026 Production Specification)</span>
           </div>
 

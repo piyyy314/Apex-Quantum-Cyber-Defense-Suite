@@ -34,7 +34,7 @@ export const Header: React.FC<HeaderProps> = ({
             <div>
               <div className="flex items-center space-x-2">
                 <h1 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-                  Apex Quantum & Cyber Suite
+                  Apex Quantum &amp; Cyber Defense Suite
                   <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                     Production Archive
                   </span>
