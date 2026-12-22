@@ -1,14 +1,20 @@
-# Apex Quantum & Cyber Defense Suite 🛡️⚛️
+<div align="center">
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-piyyy314%2FApex_Quantum_%26_Cyber_Defense_Suite-blue?logo=github)](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite)
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![NIST PQC](https://img.shields.io/badge/NIST-FIPS_203%20%7C%20204%20%7C%20205-purple.svg)](SECURITY.md)
-[![Python & Node](https://img.shields.io/badge/Stack-Python_3%20%7C%20Node.js_20-green.svg)](setup.sh)
+# ⟁ APEX // QUANTUM & CYBER DEFENSE SUITE
 
-> **Repository:** `piyyy314/Apex Quantum & Cyber Defense Suite`
+**SECURITY INTELLIGENCE · PQC RESEARCH · CONTROLLED SIMULATION**
 
-An enterprise-grade, full-stack **Cyber Security Intelligence & Post-Quantum Cryptography (PQC) Simulation Suite**. Designed for security operations teams, cryptographic researchers, and system architects preparing infrastructure for post-quantum defense before "Q-Day" (the arrival of Cryptographically Relevant Quantum Computers - CRQCs).
+[![CI](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b82f6.svg?style=for-the-badge)](LICENSE)
+[![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
+[![Vite 8](https://img.shields.io/badge/Vite-8-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
+[![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+
+*A full-stack research suite for security analysis, post-quantum cryptography experiments, and defensive-system simulations.*
+
+**Assurance boundary:** passing CI validates the configured test/build jobs only. It does not certify cryptographic modules, FIPS compliance, quantum readiness, or production SOC capability.
+
+</div>
 
 ---
 
