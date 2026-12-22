@@ -1,14 +1,21 @@
-# Apex Quantum & Cyber Defense Suite 🛡️⚛️
+# ⟁ APEX // QUANTUM & CYBER DEFENSE SUITE
 
-[![GitHub Repository](https://img.shields.io/badge/GitHub-piyyy314%2FApex_Quantum_%26_Cyber_Defense_Suite-blue?logo=github)](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite)
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![NIST PQC](https://img.shields.io/badge/NIST-FIPS_203%20%7C%20204%20%7C%20205-purple.svg)](SECURITY.md)
-[![Python & Node](https://img.shields.io/badge/Stack-Python_3%20%7C%20Node.js_20-green.svg)](setup.sh)
+**SECURITY INTELLIGENCE · PQC RESEARCH · CONTROLLED SIMULATION**
 
-> **Repository:** `piyyy314/Apex Quantum & Cyber Defense Suite`
+[![CI](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite/actions/workflows/ci.yml)
+[![Research simulation](https://img.shields.io/badge/scope-research%20%2F%20simulation-lightgrey.svg?style=for-the-badge)](#assurance-boundary)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b82f6.svg?style=for-the-badge)](LICENSE)
+[![Node.js 20.19+ / 22.12+](https://img.shields.io/badge/Node.js-20.19%2B%20%2F%2022.12%2B-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
+[![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
+[![Vite 8](https://img.shields.io/badge/Vite-8-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
+[![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 
-An enterprise-grade, full-stack **Cyber Security Intelligence & Post-Quantum Cryptography (PQC) Simulation Suite**. Designed for security operations teams, cryptographic researchers, and system architects preparing infrastructure for post-quantum defense before "Q-Day" (the arrival of Cryptographically Relevant Quantum Computers - CRQCs).
+*A full-stack research suite for security analysis, post-quantum cryptography experiments, and defensive-system simulations.*
+
+## Assurance boundary
+
+Passing CI validates the configured test/build jobs only. It does not certify cryptographic modules, FIPS compliance, quantum readiness, or production SOC capability.
+
 
 ---
 
@@ -25,7 +32,7 @@ An enterprise-grade, full-stack **Cyber Security Intelligence & Post-Quantum Cry
 
 ## 🛡️ Project Overview
 
-The **Apex Quantum & Cyber Defense Suite** bridges cutting-edge post-quantum cryptographic engineering with real-time threat intelligence. Powered by server-side Gemini AI (`@google/genai`) and a high-performance quantum simulation tensor engine, the suite provides real live security monitoring alongside mathematical quantum attack simulations (Shor's, Grover's, and Lattice Basis Reduction).
+The **Apex Quantum & Cyber Defense Suite** is a research and simulation workspace for post-quantum cryptography concepts, quantum-inspired tensor calculations, and defensive-analysis workflows. Server-side Gemini analysis is available only when a valid `GEMINI_API_KEY` is configured; dashboard telemetry and attack scenarios are not a substitute for a live SOC sensor or production security controls.
 
 ### Key Architecture Highlights
 ```
