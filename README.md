@@ -3,7 +3,7 @@
 **SECURITY INTELLIGENCE · PQC RESEARCH · CONTROLLED SIMULATION**
 
 [![CI](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b82f6.svg?style=for-the-badge)](LICENSE)
+[![Research simulation](https://img.shields.io/badge/scope-research%20%2F%20simulation-lightgrey.svg?style=for-the-badge)](#assurance-boundary)\n[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b82f6.svg?style=for-the-badge)](LICENSE)
 [![Node.js 20.19+ / 22.12+](https://img.shields.io/badge/Node.js-20.19%2B%20%2F%2022.12%2B-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
 [![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
 [![Vite 8](https://img.shields.io/badge/Vite-8-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
@@ -11,7 +11,7 @@
 
 *A full-stack research suite for security analysis, post-quantum cryptography experiments, and defensive-system simulations.*
 
-**Assurance boundary:** passing CI validates the configured test/build jobs only. It does not certify cryptographic modules, FIPS compliance, quantum readiness, or production SOC capability.
+## Assurance boundary\n\nPassing CI validates the configured test/build jobs only. It does not certify cryptographic modules, FIPS compliance, quantum readiness, or production SOC capability.
 
 
 ---
