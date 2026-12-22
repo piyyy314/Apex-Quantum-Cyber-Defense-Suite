@@ -1,11 +1,10 @@
-<div align="center">
-
 # ⟁ APEX // QUANTUM & CYBER DEFENSE SUITE
 
 **SECURITY INTELLIGENCE · PQC RESEARCH · CONTROLLED SIMULATION**
 
 [![CI](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/piyyy314/Apex-Quantum-Cyber-Defense-Suite/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3b82f6.svg?style=for-the-badge)](LICENSE)
+[![Node.js 20.19+ / 22.12+](https://img.shields.io/badge/Node.js-20.19%2B%20%2F%2022.12%2B-339933.svg?style=for-the-badge&logo=nodedotjs)](https://nodejs.org/)
 [![React 19](https://img.shields.io/badge/React-19-61dafb.svg?style=for-the-badge&logo=react)](https://react.dev/)
 [![Vite 8](https://img.shields.io/badge/Vite-8-646cff.svg?style=for-the-badge&logo=vite)](https://vite.dev/)
 [![TypeScript 7](https://img.shields.io/badge/TypeScript-7-3178c6.svg?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
@@ -14,7 +13,6 @@
 
 **Assurance boundary:** passing CI validates the configured test/build jobs only. It does not certify cryptographic modules, FIPS compliance, quantum readiness, or production SOC capability.
 
-</div>
 
 ---
 
@@ -31,7 +29,7 @@
 
 ## 🛡️ Project Overview
 
-The **Apex Quantum & Cyber Defense Suite** bridges cutting-edge post-quantum cryptographic engineering with real-time threat intelligence. Powered by server-side Gemini AI (`@google/genai`) and a high-performance quantum simulation tensor engine, the suite provides real live security monitoring alongside mathematical quantum attack simulations (Shor's, Grover's, and Lattice Basis Reduction).
+The **Apex Quantum & Cyber Defense Suite** is a research and simulation workspace for post-quantum cryptography concepts, quantum-inspired tensor calculations, and defensive-analysis workflows. Server-side Gemini analysis is available only when a valid `GEMINI_API_KEY` is configured; dashboard telemetry and attack scenarios are not a substitute for a live SOC sensor or production security controls.
 
 ### Key Architecture Highlights
 ```
